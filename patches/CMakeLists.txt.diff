@@ -1,0 +1,26 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,10 +2,8 @@
+ project(NAMLab)
+ 
+ find_package(OpenCV REQUIRED)
+-find_package(Matlab REQUIRED)
+ 
+ include_directories(${OpenCV_INCLUDE_DIRS})
+-include_directories(${Matlab_INCLUDE_DIRS})
+ include_directories(Sources)
+ 
+ set(CMAKE_CXX_STANDARD 14)
+@@ -15,12 +13,8 @@
+         Sources/*.h
+         )
+ 
+-message(${SOURCES})
+-
+ add_executable(run_demo run_demo.cpp ${SOURCES})
+ add_executable(run_dataset run_dataset.cpp ${SOURCES})
+ 
+ target_link_libraries(run_demo ${OpenCV_LIBS})
+-target_link_libraries(run_demo ${Matlab_LIBRARIES} ${Matlab_ROOT_DIR}/bin/glnxa64/libmat.so)
+ target_link_libraries(run_dataset ${OpenCV_LIBS})
+-target_link_libraries(run_dataset ${Matlab_LIBRARIES} ${Matlab_ROOT_DIR}/bin/glnxa64/libmat.so)

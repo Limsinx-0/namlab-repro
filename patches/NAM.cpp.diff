@@ -1,0 +1,56 @@
+--- a/Sources/NAM.cpp
++++ b/Sources/NAM.cpp
+@@ -49,11 +49,49 @@
+ 		break;
+ 	}
+ 
+-	representation(param,lab,P,R,blockMap);
++	    representation(param,lab,P,R,blockMap);
++    std::cout << "blocks(after representation): " << P.size() << std::endl;
+ 
+-	mergence(param,P,R,NumSeg,blockMap);
++    // === 初始分区可视化（对照 Fig.4(b)）===
++    {
++        cv::Mat edge;
++        img.copyTo(edge);
++        for (int i = 0; i < M; i++)
++            for (int j = 0; j < N; j++)
++            {
++                bool e = false;
++                if (i > 0 && blockMap[i][j] != blockMap[i-1][j]) e = true;
++                if (j > 0 && blockMap[i][j] != blockMap[i][j-1]) e = true;
++                if (e) edge.at<cv::Vec3b>(i,j) = cv::Vec3b(0,0,255);
++            }
++        cv::imwrite("initial_edges.png", edge);
+ 
+-	removeRemnant(param,lab,NumSeg,blockMap,region,map,result,adjacent,adjacentList);
++        cv::Mat vis(M, N, CV_8UC3);
++        cv::RNG rng(12345);
++        std::vector<cv::Vec3b> col(P.size());
++        for (size_t k = 0; k < col.size(); k++)
++            col[k] = cv::Vec3b(rng.uniform(0,255), rng.uniform(0,255), rng.uniform(0,255));
++        for (int i = 0; i < M; i++)
++            for (int j = 0; j < N; j++)
++                vis.at<cv::Vec3b>(i,j) = col[blockMap[i][j]];
++        cv::imwrite("initial_blocks.png", vis);
++
++        std::vector<int> h(10, 0);
++        int over9 = 0;
++        for (const auto &c : P)
++        {
++            int a = (c.EP[0]-c.SP[0]+1) * (c.EP[1]-c.SP[1]+1);
++            if (a <= 9) h[a]++; else over9++;
++        }
++        std::cout << "area histogram:";
++        for (int a = 1; a <= 9; a++) if (h[a]) std::cout << "  " << a << ":" << h[a];
++        std::cout << "  >9:" << over9 << std::endl;
++    }
++    // ======================================
++    mergence(param,P,R,NumSeg,blockMap);
++    std::cout << "blocks(after mergence): " << NumSeg << std::endl;
++
++    removeRemnant(param,lab,NumSeg,blockMap,region,map,result,adjacent,adjacentList);
++    scanning(param,region,blockMap,adjacentList,lab,img,map,result);
+ 
+-	scanning(param,region,blockMap,adjacentList,lab,img,map,result);
+ }

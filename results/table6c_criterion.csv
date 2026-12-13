@@ -1,0 +1,6 @@
+配置,rep块数,mergence块数
+Euler k=2.0,75642,38709
+Gouraud k=2.0,22397,16749
+Gouraud k=5.0,16502,14094
+Gouraud k=10.0,10560,9241
+Gouraud k=20.0,5220,4436

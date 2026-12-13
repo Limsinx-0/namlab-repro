@@ -1,0 +1,11 @@
+--- a/Sources/scanning.cpp
++++ b/Sources/scanning.cpp
+@@ -6,7 +6,7 @@
+ 
+ #include "NAM.h"
+ #include "unionFind.h"
+-#include <mat.h>
++// #include <mat.h>
+ 
+ void scanning(unordered_map<string, double> &param, vector<Region> &region, vector<vector<int>> &blockMap, list<Vec2i> &adjacent,const Mat &lab, const Mat &img, vector<Mat> &map, vector<Mat> &result)
+ {

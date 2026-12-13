@@ -1,0 +1,4 @@
+Phase,ICM algorithm,NAMLab algorithm
+Phase 1,O(N)+O(N^3)+O(N)=O(N^3),O(N)+O(Kα(K))+O(Kα(K))=O(N)
+Phase 2,O(P)+O(P^3)+O(P)=O(P^3),O(P)+O(P-1)+...+O(1)+O(Pα(P))=O(P^2)
+Total,O(N^3 + P^3),O(N + P^2)

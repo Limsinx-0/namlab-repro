@@ -1,0 +1,10 @@
+date=2026-12-13
+code=YunpingZheng/NAMLab (MIT), Source Codes/Linux
+changes=1) convertToMat.h -> 16-bit PNG  2) 移除 MATLAB 依赖  3) NAM.cpp 加 2 处调试打印
+compiler=g++ 13.3.0, -std=c++14, Release (-O3)
+opencv=4.6.0
+matlab=R2025b Update 2 (+ Image Processing Toolbox, 仅用于 BSDS 官方评测)
+params=lab=0(D50) homogeneous=0 k=2.0 shape=0 ratio=1.0 u=1.9 var=3.0
+       alpha=1.0 beta=1.97 gamma=1.97 percent=6.7 size=4700 change=197 saveHir=60
+datasets=BSDS500 test(200) / BSDS300 train+val(300)
+host=WSL2, 32 cores, 7 GB RAM
